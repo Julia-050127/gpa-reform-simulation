@@ -42,7 +42,7 @@ python gpa_reform_simulation.py
 
 The script prints summary statistics and generates multiple figures. Some sensitivity scans are computationally intensive. In an interactive plotting environment, close each figure window to continue when needed.
 
-The original simulation does not set a random seed, so percentages and figures can vary between runs. The English version translates comments, docstrings, and Chinese display text while preserving the original numerical parameters, calculations, and program flow.
+The main simulation uses 40,000 students. The heatmap scan retains its original separate setting of 100 students per grid point. The simulation does not set a random seed, so percentages and figures can vary between runs. Chinese comments, docstrings, and display text have been translated into English, with a few explanatory comments added. Apart from the main cohort size, the original code, numerical settings, calculations, and program flow are preserved.
 
 ## Files
 

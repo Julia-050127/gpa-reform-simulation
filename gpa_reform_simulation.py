@@ -6,7 +6,7 @@ import seaborn as sns
 from scipy.interpolate import UnivariateSpline
 
 # ==================== Parameters ====================
-student_size = 100
+student_size = 40000
 delta_list = [0.01, 0.1]
 # Parameters of the target normal distribution for course grades.
 # avg_grades[0] is the easy-course mean; avg_grades[1] is the hard-course mean.
@@ -122,6 +122,7 @@ class Student:
         else:
             knowledge_gain = self.omega * (current_difficulty ** alpha_knowledge)
             
+        # Balance perceived GPA outcomes, knowledge gains, and effort.
         EU_total = gpa_weight * EU_gpa + knowledge_gain - self.theta * (current_difficulty ** 2)
         return EU_total
 
@@ -522,6 +523,7 @@ def plot_comprehensive_selection_heatmap(student_template):
     matrix_after = np.zeros((res, res))
     
     # Number of simulated students per grid point.
+    # This scan has its own sample size, separate from the main cohort.
     num_temp_students = 100
     
     print(f"Calculating a {res}x{res} grid; simulated students per point: {num_temp_students}...")
@@ -1162,6 +1164,7 @@ def main():
     students_list = []
     
     # 2. Simulate and evaluate both reporting regimes.
+    # Both reporting regimes use the same sampled ability values.
     for delta_idx, label in enumerate(["Before reform delta=0.01", "After reform delta=0.1"]):
         # Create a full student cohort for the current reporting regime.
         students = [Student(i, abilities[i], abilities[i], np.random.randint(23, 29)) for i in range(student_size)]
